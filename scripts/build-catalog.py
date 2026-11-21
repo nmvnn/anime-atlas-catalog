@@ -30,8 +30,15 @@ def clean_names(names):
     return list(dict.fromkeys(n.strip()[:500] for n in names if n and n.strip()))[:100]
 
 
+# Adult material never enters the public catalogue (Google Play policy, and the app has no age gate).
+# Checked against the full tag list, before it is cut to six genres.
+ADULT_TAGS = {'hentai', 'erotica', 'adult audience only', 'pornography', 'borderline porn', 'eroticism', 'erotic game', 'nudity', 'anal sex', 'explicit sex'}
+
+
 rows = []
 for item in db['data']:
+    if ADULT_TAGS & {str(tag).strip().lower() for tag in item.get('tags', [])}:
+        continue
     ids = []
     for provider, pattern in providers:
         for url in item['sources']:

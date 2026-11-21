@@ -1,6 +1,6 @@
 # Anime Atlas catalogue
 
-Search catalogue for the Anime Atlas Android app: about 44 000 titles with Ukrainian, Russian,
+Search catalogue for the Anime Atlas Android app: about 39 000 titles (adult material is excluded) with Ukrainian, Russian,
 English and original (Japanese) names, formats, years, episode counts and cover links.
 
 Privacy policy: privacy.html. Rebuilt automatically every week by GitHub Actions and published through GitHub Pages:

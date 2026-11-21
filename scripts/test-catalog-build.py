@@ -10,6 +10,11 @@ MANAMI = {'lastUpdate': '2026-07-04', 'data': [
      'sources': ['https://myanimelist.net/anime/1', 'https://anidb.net/anime/23'], 'synonyms': ['Bebop'], 'tags': ['action']},
     {'title': 'Only Manami', 'type': 'MOVIE', 'episodes': 1, 'animeSeason': {}, 'picture': '',
      'sources': ['https://myanimelist.net/anime/999'], 'synonyms': ['オンリー マナミ'], 'tags': []},
+    # Adult entries must be dropped, also when the adult tag is far down the list (beyond the six genres the app keeps).
+    {'title': 'Adult One', 'type': 'OVA', 'episodes': 1, 'animeSeason': {}, 'picture': '',
+     'sources': ['https://myanimelist.net/anime/7001'], 'synonyms': [], 'tags': ['Hentai']},
+    {'title': 'Adult Late Tag', 'type': 'TV', 'episodes': 12, 'animeSeason': {}, 'picture': '',
+     'sources': ['https://myanimelist.net/anime/7002'], 'synonyms': [], 'tags': ['a', 'b', 'c', 'd', 'e', 'f', 'g', 'Adult Audience Only']},
 ]}
 WIKIDATA = {'1': {'en': 'Cowboy Bebop', 'ja': 'カウボーイビバップ', 'uk': 'Ковбой Бібоп', 'ru': 'Ковбой Бибоп'}}
 
@@ -33,6 +38,7 @@ with tempfile.TemporaryDirectory() as tmp:
     assert (bebop['en'], bebop['ja'], bebop['uk'], bebop['ru']) == ('Cowboy Bebop', 'カウボーイビバップ', 'Ковбой Бібоп', 'Ковбой Бибоп'), bebop
     assert rows['mal:999']['en'] == '' and rows['mal:999']['ja'] == 'オンリー マナミ', rows['mal:999']  # ja falls back to a kana alias
     assert 'anidb:5000' not in rows and 'leak' not in search_bytes.decode('utf-8') and len(rows) == 2
+    assert 'mal:7001' not in rows and 'mal:7002' not in rows and 'Adult' not in search_bytes.decode('utf-8')
     assert about['entries'] == 2 and about['englishTitles'] == 1 and about['originalTitles'] == 2
     assert about['sha256'] == hashlib.sha256(search_bytes).hexdigest() and about['bytes'] == len(search_bytes)
     assert about['schema'] == 'anime-atlas-catalog' and isinstance(about['version'], int) and about['file'] == 'search.json'

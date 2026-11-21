@@ -50,6 +50,9 @@ jobs:
           assert about['entries'] > 30000, about['entries']
           assert hashlib.sha256(data).hexdigest() == about['sha256']
           assert about['originalTitles'] > 5000, about
+          adult = {'hentai', 'erotica', 'adult audience only', 'nudity', 'borderline porn', 'eroticism'}
+          bad = [r['key'] for r in json.loads(data)['records'] if adult & {g.lower() for g in r['genres']}]
+          assert not bad, bad[:5]
           print('ok', about['entries'], 'entries, version', about['version'], 'english', about['englishTitles'])
           PY
 
