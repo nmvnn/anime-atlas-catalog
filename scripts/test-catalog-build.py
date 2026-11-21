@@ -10,6 +10,8 @@ MANAMI = {'lastUpdate': '2026-07-04', 'data': [
      'sources': ['https://myanimelist.net/anime/1', 'https://anidb.net/anime/23'], 'synonyms': ['Bebop'], 'tags': ['action']},
     {'title': 'Only Manami', 'type': 'MOVIE', 'episodes': 1, 'animeSeason': {}, 'picture': '',
      'sources': ['https://myanimelist.net/anime/999'], 'synonyms': ['オンリー マナミ'], 'tags': []},
+    {'title': 'Tag Order', 'type': 'TV', 'episodes': 12, 'animeSeason': {}, 'picture': '',
+     'sources': ['https://myanimelist.net/anime/7003'], 'synonyms': [], 'tags': ['adoption', 'based on a manga', 'comedy', 'action', 'angst', 'kids']},
     # Adult entries must be dropped, also when the adult tag is far down the list (beyond the six genres the app keeps).
     {'title': 'Adult One', 'type': 'OVA', 'episodes': 1, 'animeSeason': {}, 'picture': '',
      'sources': ['https://myanimelist.net/anime/7001'], 'synonyms': [], 'tags': ['Hentai']},
@@ -37,9 +39,10 @@ with tempfile.TemporaryDirectory() as tmp:
     bebop = rows['mal:1']
     assert (bebop['en'], bebop['ja'], bebop['uk'], bebop['ru']) == ('Cowboy Bebop', 'カウボーイビバップ', 'Ковбой Бібоп', 'Ковбой Бибоп'), bebop
     assert rows['mal:999']['en'] == '' and rows['mal:999']['ja'] == 'オンリー マナミ', rows['mal:999']  # ja falls back to a kana alias
-    assert 'anidb:5000' not in rows and 'leak' not in search_bytes.decode('utf-8') and len(rows) == 2
+    assert 'anidb:5000' not in rows and 'leak' not in search_bytes.decode('utf-8') and len(rows) == 3
+    assert rows['mal:7003']['genres'] == ['action', 'comedy', 'adoption', 'angst'], rows['mal:7003']['genres']
     assert 'mal:7001' not in rows and 'mal:7002' not in rows and 'Adult' not in search_bytes.decode('utf-8')
-    assert about['entries'] == 2 and about['englishTitles'] == 1 and about['originalTitles'] == 2
+    assert about['entries'] == 3 and about['englishTitles'] == 1 and about['originalTitles'] == 2
     assert about['sha256'] == hashlib.sha256(search_bytes).hexdigest() and about['bytes'] == len(search_bytes)
     assert about['schema'] == 'anime-atlas-catalog' and isinstance(about['version'], int) and about['file'] == 'search.json'
     assert 'Wikidata (CC0)' in about['sources']
@@ -51,5 +54,5 @@ with tempfile.TemporaryDirectory() as tmp:
     (src / 'manami.json').write_text(json.dumps(MANAMI), encoding='utf-8')
     search_bytes, about = build(src, out)
     rows = {r['key']: r for r in json.loads(search_bytes)['records']}
-    assert rows['mal:1']['en'] == '' and rows['mal:1']['uk'] == '' and len(rows) == 2
+    assert rows['mal:1']['en'] == '' and rows['mal:1']['uk'] == '' and len(rows) == 3
 print('catalog build test passed')

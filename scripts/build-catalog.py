@@ -26,6 +26,21 @@ KANA = re.compile(r'[぀-ヿㇰ-ㇿ]')
 FORMATS = {'TV': 'series', 'MOVIE': 'movie', 'OVA': 'ova', 'ONA': 'ova', 'SPECIAL': 'special'}
 
 
+# The six tags kept per title: real genres first (fixed order), then descriptive tags; notes such as "based on a manga" are dropped.
+CORE_GENRES = ['action', 'adventure', 'comedy', 'drama', 'fantasy', 'sci-fi', 'romance', 'slice of life', 'supernatural', 'mystery', 'psychological',
+               'thriller', 'horror', 'sports', 'music', 'mecha', 'magic', 'historical', 'school life']
+NOTE_TAGS = {'kids', 'based on a manga', 'based on a light novel', 'based on a video game', 'based on a web novel', 'based on a visual novel',
+             'based on a 4-koma manga', 'based on an anime', 'based on a novel', 'based on a comic', 'chinese animation', 'chinese production',
+             'japanese production', 'korean production', 'american production', 'asia', 'cg animation', '3d cg animation', 'cg-anime', 'cgi', 'shorts',
+             'short episodes', 'present', 'promotional', 'anime influenced', 'no dialogue', 'original work', 'family friendly', 'adult cast'}
+
+
+def pick_genres(tags):
+    clean = list(dict.fromkeys(str(t).strip() for t in tags if str(t).strip()))
+    core = sorted((t for t in clean if t.lower() in CORE_GENRES), key=lambda t: CORE_GENRES.index(t.lower()))
+    other = [t for t in clean if t.lower() not in CORE_GENRES and t.lower() not in NOTE_TAGS]
+    return (core + other)[:6]
+
 def clean_names(names):
     return list(dict.fromkeys(n.strip()[:500] for n in names if n and n.strip()))[:100]
 
@@ -57,7 +72,7 @@ for item in db['data']:
         'aliases': aliases, 'format': FORMATS.get(item['type'], 'unknown'),
         'year': item.get('animeSeason', {}).get('year'), 'episodes': item.get('episodes'), 'poster': item.get('picture', ''),
         'sourceUrl': next((u for u in item['sources'] if 'myanimelist.net/anime/' in u), item['sources'][0]),
-        'genres': item.get('tags', [])[:6]})
+        'genres': pick_genres(item.get('tags', []))})
 
 by_id = {identifier: row for row in rows for identifier in row['ids'] + [row['key']]}
 # Public catalogue aliases come from our explicit alias dataset, never from a personal library.
