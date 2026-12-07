@@ -32,7 +32,8 @@ CORE_GENRES = ['action', 'adventure', 'comedy', 'drama', 'fantasy', 'sci-fi', 'r
 NOTE_TAGS = {'kids', 'based on a manga', 'based on a light novel', 'based on a video game', 'based on a web novel', 'based on a visual novel',
              'based on a 4-koma manga', 'based on an anime', 'based on a novel', 'based on a comic', 'chinese animation', 'chinese production',
              'japanese production', 'korean production', 'american production', 'asia', 'cg animation', '3d cg animation', 'cg-anime', 'cgi', 'shorts',
-             'short episodes', 'present', 'promotional', 'anime influenced', 'no dialogue', 'original work', 'family friendly', 'adult cast'}
+             'short episodes', 'present', 'promotional', 'anime influenced', 'no dialogue', 'original work', 'family friendly', 'adult cast',
+             'nudity'}  # a content warning, not a genre
 
 
 def pick_genres(tags):
@@ -47,12 +48,19 @@ def clean_names(names):
 
 # Adult material never enters the public catalogue (Google Play policy, and the app has no age gate).
 # Checked against the full tag list, before it is cut to six genres.
-ADULT_TAGS = {'hentai', 'erotica', 'adult audience only', 'pornography', 'borderline porn', 'eroticism', 'erotic game', 'nudity', 'anal sex', 'explicit sex'}
+# "nudity" alone is not adult: it also marks Cowboy Bebop, Berserk, Vinland Saga; ecchi titles stay hideable in Settings.
+ADULT_TAGS = {'hentai', 'erotica', 'adult audience only', 'pornography', 'borderline porn', 'eroticism', 'erotic game', 'anal sex', 'explicit sex'}
+# Fan service with childlike characters stays out (Google Play child-safety policy).
+MINOR_TAGS = {'loli', 'lolicon', 'shota', 'shotacon'}
+
+
+def is_adult(tags):
+    return bool(ADULT_TAGS & tags) or ('nudity' in tags and 'ecchi' in tags and bool(MINOR_TAGS & tags))
 
 
 rows = []
 for item in db['data']:
-    if ADULT_TAGS & {str(tag).strip().lower() for tag in item.get('tags', [])}:
+    if is_adult({str(tag).strip().lower() for tag in item.get('tags', [])}):
         continue
     ids = []
     for provider, pattern in providers:
