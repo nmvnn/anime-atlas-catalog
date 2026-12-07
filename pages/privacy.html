@@ -19,76 +19,92 @@ h1{font-size:26px;line-height:1.25}h2{font-size:19px;margin-top:28px}a{color:var
 
 <section id="en">
 <h1>Anime Atlas — Privacy policy</h1>
-<p class="muted">Last updated: 19 November 2026</p>
+<p class="muted">Last updated: 7 December 2026. Applies to the Anime Atlas app for Android.</p>
 
 <h2>In short</h2>
-<p>Anime Atlas has no accounts, no advertising and no analytics or tracking. The developer does not run a server that receives your data and does not collect, sell or share personal data. Your collection, history, notes, ratings and profile are stored only on your device.</p>
+<p>Anime Atlas has no accounts, no advertising, no analytics and no tracking. The developer does not receive, collect, sell or share your personal data. Your collection, history, notes, ratings and profile are stored only on your device. Data leaves your device only when you share it yourself or use one of the online features listed below.</p>
 
 <h2>What is stored on your device</h2>
-<p>Your anime collection, viewing history, dates, notes, ratings, profile (name, picture, banner, constellation), friends list and app settings. They never leave your device unless you export a backup or share something yourself. Uninstalling the app or clearing its data deletes them.</p>
+<p>Your anime collection, viewing history, dates, notes, ratings, profile (name, "about" text, picture, banner, constellation), the lists friends shared with you and the app settings. The app turns off Android cloud backup for this data, so it is not copied to Google Drive. Uninstalling the app or clearing its data deletes all of it.</p>
 
-<h2>Network connections</h2>
-<p>The app needs the internet only for the features below. No user identifier, account or advertising ID is sent. The servers listed receive what any internet request reveals, such as your IP address and the time of the request, and are governed by their own privacy policies.</p>
+<h2>Online features</h2>
+<p>No user identifier, account or advertising ID is sent. Every server listed receives what any internet request reveals (your IP address and the time of the request) and is governed by its own privacy policy.</p>
 <ul>
-<li><b>Catalogue updates</b> — a small version file and, when a newer catalogue exists, the catalogue file from GitHub Pages (<code>nmvnn.github.io</code>).</li>
-<li><b>Episode lists</b> — when you open an anime and request its episodes, the app asks the Kitsu API (<code>kitsu.app</code>) for that anime's public episode data using its catalogue number.</li>
-<li><b>Title lookup when importing a list (optional)</b> — only if you press the button on the import screen, the written titles of the lines that could not be matched are sent to Shikimori (<code>shikimori.io</code>) to find the matching anime. Nothing else is sent: no name, dates, ratings or the rest of your list.</li>
-<li><b>Cover images</b> — covers are loaded from the public image servers of the sources (for example MyAnimeList and Kitsu). The image address reveals which cover is requested.</li>
-<li><b>Friends (optional)</b> — if you use the friends feature, messages are sent through the public relay <code>ntfy.sh</code>. Their content is end-to-end encrypted with a key contained in the invitation code, so the relay sees only encrypted data, its size and time. Your list and profile are shared with a friend only after you confirm the connection and allow sharing.</li>
+<li><b>Catalogue updates</b> — every few days, or when you press "Check for updates", the app downloads a small version file and, if a newer one exists, the title catalogue from GitHub Pages (<code>nmvnn.github.io</code>, operated by GitHub).</li>
+<li><b>Episode lists</b> — when you ask for the episodes of an anime, the app requests that anime's public episode data from the Kitsu API (<code>kitsu.app</code>) using its catalogue number.</li>
+<li><b>Online search (optional)</b> — only when you press "Search online" for an anime that is not in the catalogue, the text you typed is sent to the Kitsu API to find it.</li>
+<li><b>Title lookup when importing a list (optional)</b> — only if you press the button on the import screen, the written titles of the lines that could not be matched are sent to Shikimori (<code>shikimori.io</code>). Nothing else is sent: no name, dates, ratings or the rest of your list.</li>
+<li><b>Sharing with friends (optional)</b> — there is no friends account or server. When you tap "Share my list", the app creates a text code with your titles, statuses and favourites and, only if you tick them, ratings, progress and dates, plus your name, "about" text and constellation. Your picture, banner and notes are never included. The code goes to the Android share dialog; you choose the app and the person. The developer receives nothing. Anyone who has the code can read it, so send it only to people you trust.</li>
+<li><b>Live link (optional, off by default)</b> — if you turn it on, an encrypted copy of the same shared data is stored on a small relay running on Cloudflare Workers (Cloudflare, Inc.) so friends see your updates. The relay stores only the encrypted text (up to 256 KB), a random identifier and the time of the last update. The key exists only in the link you send to friends, so neither the developer nor Cloudflare can read the content. Turning the live link off deletes the copy at once; otherwise it is deleted automatically 400 days after the last update.</li>
 </ul>
+<p>Covers in the app are drawn by the app itself. It does not download images from other websites.</p>
 
-<h2>Sharing and export</h2>
-<p>Exports, backups and sharing use the Android share dialog and happen only when you start them. The app does not read your contacts, location, microphone, camera or other files.</p>
+<h2>Notifications</h2>
+<p>If you turn on new-episode reminders, the app schedules them on your device from your saved episode lists. Nothing is sent for this.</p>
+
+<h2>Permissions</h2>
+<p>Internet (online features above), notifications and vibration (reminders), and starting after a reboot (to restore scheduled reminders). The app does not access contacts, location, microphone, camera, photos or other files; a picture or file is used only when you pick it yourself.</p>
+
+<h2>Deleting your data</h2>
+<p>There are no accounts to delete. To delete everything stored by the app, clear its data or uninstall it. To delete the live-link copy, turn the live link off in the app (or uninstall; the copy then expires 400 days after its last update). A code you already sent to someone stays with them; remove it in that conversation or ask them to delete it.</p>
 
 <h2>Payments</h2>
 <p>If paid features are introduced, payment is handled entirely by Google Play. The developer does not receive card or payment details.</p>
 
 <h2>Children</h2>
-<p>The app is not directed at children and collects no personal data from anyone.</p>
+<p>The app is not directed at children under 13 and knowingly collects no personal data from anyone.</p>
 
 <h2>Changes and contact</h2>
-<p>Changes to this policy are published on this page with a new date. Questions and rights-holder requests: <a href="https://github.com/nmvnn/anime-atlas-catalog/issues">github.com/nmvnn/anime-atlas-catalog/issues</a>.</p>
+<p>Changes to this policy are published on this page with a new date. Questions, privacy requests and rights-holder requests: <a href="https://github.com/nmvnn/anime-atlas-catalog/issues">github.com/nmvnn/anime-atlas-catalog/issues</a>.</p>
 
 <h2>Sources and licences</h2>
-<p>Title catalogue: <a href="https://github.com/manami-project/anime-offline-database">anime-offline-database</a> (ODbL 1.0) and <a href="https://www.wikidata.org">Wikidata</a> (CC0). Episode data: Kitsu. Cover artwork belongs to its rights holders.</p>
+<p>Title catalogue: <a href="https://github.com/manami-project/anime-offline-database">anime-offline-database</a> (ODbL 1.0) and <a href="https://www.wikidata.org">Wikidata</a> (CC0). Episode data: Kitsu. Anime titles and names belong to their rights holders.</p>
 </section>
 
 <hr>
 
 <section id="uk" lang="uk">
 <h1>Anime Atlas — Політика приватності</h1>
-<p class="muted">Останнє оновлення: 19 листопада 2026</p>
+<p class="muted">Останнє оновлення: 7 грудня 2026. Стосується застосунку Anime Atlas для Android.</p>
 
 <h2>Коротко</h2>
-<p>В Anime Atlas немає облікових записів, реклами, аналітики чи відстеження. Розробник не має сервера, який отримує твої дані, і не збирає, не продає та не передає персональні дані. Колекція, історія, нотатки, оцінки й профіль зберігаються лише на твоєму пристрої.</p>
+<p>В Anime Atlas немає облікових записів, реклами, аналітики й відстеження. Розробник не отримує, не збирає, не продає й не передає твої персональні дані. Колекція, історія, нотатки, оцінки й профіль зберігаються лише на твоєму пристрої. Дані залишають пристрій тільки тоді, коли ти сам ними ділишся або користуєшся однією з онлайн-функцій нижче.</p>
 
 <h2>Що зберігається на пристрої</h2>
-<p>Колекція аніме, історія переглядів, дати, нотатки, оцінки, профіль (ім'я, фото, банер, сузір'я), список друзів і налаштування. Вони не залишають пристрій, поки ти сам не створиш резервну копію чи не поділишся. Видалення застосунку або очищення його даних видаляє все це.</p>
+<p>Колекція аніме, історія переглядів, дати, нотатки, оцінки, профіль (ім'я, «про себе», фото, банер, сузір'я), списки, якими поділилися друзі, і налаштування. Застосунок вимикає хмарне резервне копіювання Android для цих даних, тож вони не копіюються на Google Диск. Видалення застосунку або очищення його даних видаляє все це.</p>
 
-<h2>Мережеві звернення</h2>
-<p>Інтернет потрібен лише для функцій нижче. Жодних ідентифікаторів користувача, облікових записів чи рекламних ID не надсилається. Перелічені сервери отримують те, що розкриває будь-який інтернет-запит (IP-адресу й час), і керуються власними політиками приватності.</p>
+<h2>Онлайн-функції</h2>
+<p>Жодних ідентифікаторів користувача, облікових записів чи рекламних ID не надсилається. Кожен сервер нижче отримує те, що розкриває будь-який інтернет-запит (IP-адресу й час), і керується власною політикою приватності.</p>
 <ul>
-<li><b>Оновлення каталогу</b> — невеликий файл версії та, якщо є новіший каталог, сам файл із GitHub Pages (<code>nmvnn.github.io</code>).</li>
-<li><b>Списки серій</b> — коли ти відкриваєш аніме й просиш список серій, застосунок запитує у Kitsu API (<code>kitsu.app</code>) публічні дані про серії за номером у каталозі.</li>
-<li><b>Пошук назв під час імпорту списку (необов’язково)</b> — лише якщо ти натиснеш кнопку на екрані імпорту, записані назви рядків, які не вдалося зіставити, надсилаються до Shikimori (<code>shikimori.io</code>), щоб знайти відповідне аніме. Більше нічого не надсилається: ні імені, ні дат, ні оцінок, ні решти списку.</li>
-<li><b>Обкладинки</b> — завантажуються з публічних серверів зображень джерел (наприклад, MyAnimeList і Kitsu). Адреса зображення показує, яку обкладинку запитано.</li>
-<li><b>Друзі (необов'язково)</b> — повідомлення йдуть через публічний ретранслятор <code>ntfy.sh</code>. Їхній вміст наскрізно зашифрований ключем із коду запрошення, тож ретранслятор бачить лише зашифровані дані, їхній розмір і час. Твій список і профіль друг бачить лише після підтвердження зв'язку й твого дозволу.</li>
+<li><b>Оновлення каталогу</b> — раз на кілька днів або коли ти натискаєш «Перевірити оновлення», застосунок завантажує невеликий файл версії та, якщо є новіший, каталог назв із GitHub Pages (<code>nmvnn.github.io</code>, сервіс GitHub).</li>
+<li><b>Списки серій</b> — коли ти просиш список серій аніме, застосунок запитує у Kitsu API (<code>kitsu.app</code>) публічні дані про серії за номером у каталозі.</li>
+<li><b>Онлайн-пошук (необов'язково)</b> — лише коли ти натискаєш «Пошукати онлайн» для аніме, якого немає в каталозі, введений текст надсилається до Kitsu API.</li>
+<li><b>Пошук назв під час імпорту списку (необов'язково)</b> — лише якщо ти натиснеш кнопку на екрані імпорту, записані назви рядків, які не вдалося зіставити, надсилаються до Shikimori (<code>shikimori.io</code>). Більше нічого: ні імені, ні дат, ні оцінок, ні решти списку.</li>
+<li><b>Обмін із друзями (необов'язково)</b> — облікового запису чи сервера друзів немає. Коли ти натискаєш «Поділитися моїм списком», застосунок формує текстовий код: назви, статуси, улюблене та, лише якщо ти позначиш, оцінки, прогрес і дати, а також ім'я, «про себе» й сузір'я. Фото, банер і нотатки не передаються ніколи. Код іде в системне вікно Android; застосунок і людину обираєш ти. Розробник нічого не отримує. Код може прочитати кожен, у кого він є, тому надсилай його лише тим, кому довіряєш.</li>
+<li><b>Живе посилання (необов'язково, вимкнене за замовчуванням)</b> — якщо ти його вмикаєш, зашифрована копія тих самих даних зберігається на маленькому проміжному сервері на Cloudflare Workers (Cloudflare, Inc.), щоб друзі бачили оновлення. Там лише зашифрований текст (до 256 КБ), випадковий ідентифікатор і час останнього оновлення. Ключ є тільки в посиланні, яке ти надсилаєш друзям, тож ні розробник, ні Cloudflare вмісту не бачать. Вимкнення одразу видаляє копію; інакше вона видаляється автоматично через 400 днів після останнього оновлення.</li>
 </ul>
+<p>Обкладинки в застосунку малює сам застосунок. Картинок з інших сайтів він не завантажує.</p>
 
-<h2>Поширення й експорт</h2>
-<p>Експорт, резервні копії та поширення відбуваються через системне вікно Android і лише коли ти це запускаєш. Застосунок не читає контакти, геолокацію, мікрофон, камеру чи інші файли.</p>
+<h2>Сповіщення</h2>
+<p>Якщо ти вмикаєш нагадування про нові серії, застосунок планує їх на пристрої за збереженими списками серій. Нічого для цього не надсилається.</p>
+
+<h2>Дозволи</h2>
+<p>Інтернет (онлайн-функції вище), сповіщення й вібрація (нагадування), запуск після перезавантаження (щоб відновити заплановані нагадування). Застосунок не має доступу до контактів, геолокації, мікрофона, камери, фото чи інших файлів; картинка чи файл використовуються лише тоді, коли ти сам їх обираєш.</p>
+
+<h2>Видалення даних</h2>
+<p>Облікових записів, які треба видаляти, немає. Щоб видалити все, що зберігає застосунок, очисти його дані або видали його. Щоб видалити копію живого посилання, вимкни живе посилання в застосунку (або видали застосунок — тоді копія зникне через 400 днів після останнього оновлення). Код, який ти вже комусь надіслав, лишається в цієї людини; видали його в тій розмові або попроси людину це зробити.</p>
 
 <h2>Платежі</h2>
 <p>Якщо з'являться платні функції, оплата повністю обробляється Google Play. Розробник не отримує дані картки чи платежу.</p>
 
 <h2>Діти</h2>
-<p>Застосунок не призначений для дітей і не збирає персональні дані ні від кого.</p>
+<p>Застосунок не призначений для дітей до 13 років і свідомо не збирає персональні дані ні від кого.</p>
 
 <h2>Зміни та контакт</h2>
-<p>Зміни політики публікуються на цій сторінці з новою датою. Питання й звернення правовласників: <a href="https://github.com/nmvnn/anime-atlas-catalog/issues">github.com/nmvnn/anime-atlas-catalog/issues</a>.</p>
+<p>Зміни політики публікуються на цій сторінці з новою датою. Питання, запити щодо приватності й звернення правовласників: <a href="https://github.com/nmvnn/anime-atlas-catalog/issues">github.com/nmvnn/anime-atlas-catalog/issues</a>.</p>
 
 <h2>Джерела й ліцензії</h2>
-<p>Каталог назв: <a href="https://github.com/manami-project/anime-offline-database">anime-offline-database</a> (ODbL 1.0) і <a href="https://www.wikidata.org">Wikidata</a> (CC0). Дані про серії: Kitsu. Обкладинки належать їхнім правовласникам.</p>
+<p>Каталог назв: <a href="https://github.com/manami-project/anime-offline-database">anime-offline-database</a> (ODbL 1.0) і <a href="https://www.wikidata.org">Wikidata</a> (CC0). Дані про серії: Kitsu. Назви аніме належать їхнім правовласникам.</p>
 </section>
 </main>
 </body>

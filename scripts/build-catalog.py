@@ -78,7 +78,7 @@ for item in db['data']:
         # Original (Japanese) title: Wikidata label, else the first alias written with kana.
         'ja': labels.get('ja', '') or next((a for a in aliases if KANA.search(a)), ''),
         'aliases': aliases, 'format': FORMATS.get(item['type'], 'unknown'),
-        'year': item.get('animeSeason', {}).get('year'), 'episodes': item.get('episodes'), 'poster': item.get('picture', ''),
+        'year': item.get('animeSeason', {}).get('year'), 'episodes': item.get('episodes'),
         'sourceUrl': next((u for u in item['sources'] if 'myanimelist.net/anime/' in u), item['sources'][0]),
         'genres': pick_genres(item.get('tags', []))})
 
