@@ -31,9 +31,8 @@ h1{font-size:26px;line-height:1.25}h2{font-size:19px;margin-top:28px}a{color:var
 <p>No user identifier, account or advertising ID is sent. Every server listed receives what any internet request reveals (your IP address and the time of the request) and is governed by its own privacy policy.</p>
 <ul>
 <li><b>Catalogue updates</b> — every few days, or when you press "Check for updates", the app downloads a small version file and, if a newer one exists, the title catalogue from GitHub Pages (<code>nmvnn.github.io</code>, operated by GitHub).</li>
-<li><b>Episode lists</b> — when you ask for the episodes of an anime, the app requests that anime's public episode data from the Kitsu API (<code>kitsu.app</code>) using its catalogue number.</li>
-<li><b>Online search (optional)</b> — only when you press "Search online" for an anime that is not in the catalogue, the text you typed is sent to the Kitsu API to find it.</li>
-<li><b>Title lookup when importing a list (optional)</b> — only if you press the button on the import screen, the written titles of the lines that could not be matched are sent to Shikimori (<code>shikimori.io</code>). Nothing else is sent: no name, dates, ratings or the rest of your list.</li>
+<li><b>Episode lists</b> — when you ask for the episodes of an anime, the app requests public episode data from the TVmaze API (<code>api.tvmaze.com</code>), searching by that anime's title from the catalogue.</li>
+<li><b>Online search (optional)</b> — only when you press "Search online" for an anime that is not in the catalogue, the text you typed is sent to the TVmaze API to find it.</li>
 <li><b>Sharing with friends (optional)</b> — there is no friends account or server. When you tap "Share my list", the app creates a text code with your titles, statuses and favourites and, only if you tick them, ratings, progress and dates, plus your name, "about" text and constellation. Your picture, banner and notes are never included. The code goes to the Android share dialog; you choose the app and the person. The developer receives nothing. Anyone who has the code can read it, so send it only to people you trust.</li>
 <li><b>Live link (optional, off by default)</b> — if you turn it on, an encrypted copy of the same shared data is stored on a small relay running on Cloudflare Workers (Cloudflare, Inc.) so friends see your updates. The relay stores only the encrypted text (up to 256 KB), a random identifier and the time of the last update. The key exists only in the link you send to friends, so neither the developer nor Cloudflare can read the content. Turning the live link off deletes the copy at once; otherwise it is deleted automatically 400 days after the last update.</li>
 </ul>
@@ -58,7 +57,7 @@ h1{font-size:26px;line-height:1.25}h2{font-size:19px;margin-top:28px}a{color:var
 <p>Changes to this policy are published on this page with a new date. Questions, privacy requests and rights-holder requests: <a href="https://github.com/nmvnn/anime-atlas-catalog/issues">github.com/nmvnn/anime-atlas-catalog/issues</a>.</p>
 
 <h2>Sources and licences</h2>
-<p>Title catalogue: <a href="https://github.com/manami-project/anime-offline-database">anime-offline-database</a> (ODbL 1.0) and <a href="https://www.wikidata.org">Wikidata</a> (CC0). Episode data: Kitsu. Anime titles and names belong to their rights holders.</p>
+<p>Title catalogue: <a href="https://github.com/manami-project/anime-offline-database">anime-offline-database</a> (ODbL 1.0) and <a href="https://www.wikidata.org">Wikidata</a> (CC0). Episode data: <a href="https://www.tvmaze.com">TVmaze</a> (CC BY-SA 4.0). Anime titles and names belong to their rights holders.</p>
 </section>
 
 <hr>
@@ -77,9 +76,8 @@ h1{font-size:26px;line-height:1.25}h2{font-size:19px;margin-top:28px}a{color:var
 <p>Жодних ідентифікаторів користувача, облікових записів чи рекламних ID не надсилається. Кожен сервер нижче отримує те, що розкриває будь-який інтернет-запит (IP-адресу й час), і керується власною політикою приватності.</p>
 <ul>
 <li><b>Оновлення каталогу</b> — раз на кілька днів або коли ти натискаєш «Перевірити оновлення», застосунок завантажує невеликий файл версії та, якщо є новіший, каталог назв із GitHub Pages (<code>nmvnn.github.io</code>, сервіс GitHub).</li>
-<li><b>Списки серій</b> — коли ти просиш список серій аніме, застосунок запитує у Kitsu API (<code>kitsu.app</code>) публічні дані про серії за номером у каталозі.</li>
-<li><b>Онлайн-пошук (необов'язково)</b> — лише коли ти натискаєш «Пошукати онлайн» для аніме, якого немає в каталозі, введений текст надсилається до Kitsu API.</li>
-<li><b>Пошук назв під час імпорту списку (необов'язково)</b> — лише якщо ти натиснеш кнопку на екрані імпорту, записані назви рядків, які не вдалося зіставити, надсилаються до Shikimori (<code>shikimori.io</code>). Більше нічого: ні імені, ні дат, ні оцінок, ні решти списку.</li>
+<li><b>Списки серій</b> — коли ти просиш список серій аніме, застосунок запитує у TVmaze API (<code>api.tvmaze.com</code>) публічні дані про серії, шукаючи за назвою цього аніме з каталогу.</li>
+<li><b>Онлайн-пошук (необов'язково)</b> — лише коли ти натискаєш «Пошукати онлайн» для аніме, якого немає в каталозі, введений текст надсилається до TVmaze API.</li>
 <li><b>Обмін із друзями (необов'язково)</b> — облікового запису чи сервера друзів немає. Коли ти натискаєш «Поділитися моїм списком», застосунок формує текстовий код: назви, статуси, улюблене та, лише якщо ти позначиш, оцінки, прогрес і дати, а також ім'я, «про себе» й сузір'я. Фото, банер і нотатки не передаються ніколи. Код іде в системне вікно Android; застосунок і людину обираєш ти. Розробник нічого не отримує. Код може прочитати кожен, у кого він є, тому надсилай його лише тим, кому довіряєш.</li>
 <li><b>Живе посилання (необов'язково, вимкнене за замовчуванням)</b> — якщо ти його вмикаєш, зашифрована копія тих самих даних зберігається на маленькому проміжному сервері на Cloudflare Workers (Cloudflare, Inc.), щоб друзі бачили оновлення. Там лише зашифрований текст (до 256 КБ), випадковий ідентифікатор і час останнього оновлення. Ключ є тільки в посиланні, яке ти надсилаєш друзям, тож ні розробник, ні Cloudflare вмісту не бачать. Вимкнення одразу видаляє копію; інакше вона видаляється автоматично через 400 днів після останнього оновлення.</li>
 </ul>
@@ -104,7 +102,7 @@ h1{font-size:26px;line-height:1.25}h2{font-size:19px;margin-top:28px}a{color:var
 <p>Зміни політики публікуються на цій сторінці з новою датою. Питання, запити щодо приватності й звернення правовласників: <a href="https://github.com/nmvnn/anime-atlas-catalog/issues">github.com/nmvnn/anime-atlas-catalog/issues</a>.</p>
 
 <h2>Джерела й ліцензії</h2>
-<p>Каталог назв: <a href="https://github.com/manami-project/anime-offline-database">anime-offline-database</a> (ODbL 1.0) і <a href="https://www.wikidata.org">Wikidata</a> (CC0). Дані про серії: Kitsu. Назви аніме належать їхнім правовласникам.</p>
+<p>Каталог назв: <a href="https://github.com/manami-project/anime-offline-database">anime-offline-database</a> (ODbL 1.0) і <a href="https://www.wikidata.org">Wikidata</a> (CC0). Дані про серії: <a href="https://www.tvmaze.com">TVmaze</a> (CC BY-SA 4.0). Назви аніме належать їхнім правовласникам.</p>
 </section>
 </main>
 </body>
