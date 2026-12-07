@@ -1,12 +1,14 @@
 name: Build and publish catalogue
 
-# Runs weekly and on demand. Builds the Anime Atlas search catalogue from the open
+# Runs weekly, on demand and when the builder or pages change. Builds the Anime Atlas search catalogue from the open
 # anime-offline-database (ODbL-1.0) plus Wikidata labels (CC0), tests it, and publishes
 # search.json + about.json through GitHub Pages. No server is needed.
 on:
   schedule:
     - cron: '17 4 * * 1'
   workflow_dispatch:
+  push:
+    branches: [main]
 
 permissions:
   contents: read
